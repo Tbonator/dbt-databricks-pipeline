@@ -78,3 +78,20 @@ models:
         description: Skill key; the human-readable text rides in skill_keyword.
       - name: skill_keyword
         description: Skill text as extracted, trimmed.
+
+
+unit_tests:
+  - name: test_parse_salary_shape
+    description: "Handles a salary range, a single value, and no salary."
+    model: stg_job_postings
+    given:
+      - input: source('jobs', 'raw_job_postings')
+        rows:
+          - {job_id: 'salary_range', error: null, job_salary: '100K–186K a year'}
+          - {job_id: 'salary_single', error: null, job_salary: '90K a year'}
+          - {job_id: 'salary_missing', error: null, job_salary: null}
+    expect:
+      rows:
+        - {job_id: 'salary_range', salary_min: 100000, salary_max: 186000, salary_avg: 143000}
+        - {job_id: 'salary_single', salary_min: 90000, salary_max: 90000, salary_avg: 90000}
+        - {job_id: 'salary_missing', salary_min: null, salary_max: null, salary_avg: null}
