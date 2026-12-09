@@ -3,6 +3,11 @@ name: analytics
 
 profile: databricks
 
+test-paths: ["test"]
+
+vars:
+  job_title: "Data Engineer"
+
 clean-targets:
   - "target"
   - "dbt_packages"

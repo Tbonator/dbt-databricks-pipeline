@@ -22,3 +22,8 @@ SELECT
     has_paid_time_off,
     has_no_degree_mentioned
 FROM job_postings
+-- Keep the most recent scrape for each job.
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY job_id
+    ORDER BY search_date DESC NULLS LAST, searched_at DESC NULLS LAST
+) = 1
